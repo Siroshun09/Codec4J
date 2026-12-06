@@ -25,7 +25,7 @@ import java.nio.file.Path;
 import java.util.Objects;
 
 public interface TextFileIO extends FileIO {
-    
+
     Charset DEFAULT_CHARSET = StandardCharsets.UTF_8;
 
     <T> @NotNull Result<T, DecodeError> decodeFrom(@NotNull Reader reader, @NotNull Decoder<? extends T> decoder);

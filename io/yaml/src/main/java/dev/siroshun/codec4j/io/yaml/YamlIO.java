@@ -2,13 +2,12 @@ package dev.siroshun.codec4j.io.yaml;
 
 import dev.siroshun.codec4j.api.decoder.Decoder;
 import dev.siroshun.codec4j.api.encoder.Encoder;
+import dev.siroshun.codec4j.api.error.DecodeError;
+import dev.siroshun.codec4j.api.error.EncodeError;
 import dev.siroshun.codec4j.api.file.TextFileIO;
 import dev.siroshun.codec4j.api.io.In;
-import dev.siroshun.codec4j.api.error.DecodeError;
 import dev.siroshun.codec4j.api.io.Out;
-import dev.siroshun.codec4j.api.error.EncodeError;
 import dev.siroshun.jfun.result.Result;
-
 import org.jetbrains.annotations.NotNullByDefault;
 import org.jetbrains.annotations.UnknownNullability;
 import org.yaml.snakeyaml.DumperOptions;
