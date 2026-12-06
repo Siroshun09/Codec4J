@@ -1,33 +1,8 @@
 plugins {
-    alias(libs.plugins.jcommon)
-    alias(libs.plugins.aggregated.javadoc)
-    alias(libs.plugins.mavenPublication)
     alias(libs.plugins.mavenCentralPortal)
+    // Applied in the modules: loaded here once, so that the modules share the plugin classes (and Spotless' build service)
+    alias(libs.plugins.javaLib) apply false
+    alias(libs.plugins.jcommon) apply false
 }
 
-jcommon {
-    javaVersion = JavaVersion.VERSION_25
-
-    commonDependencies {
-        compileOnlyApi(libs.annotations)
-        api(libs.jfun.function)
-        api(libs.jfun.result)
-
-        testImplementation(platform(libs.junit.bom))
-        testImplementation(libs.junit.jupiter)
-        testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-        testImplementation(libs.jfun.result.assertion)
-    }
-}
-
-aggregatedJavadoc {
-    modules = listOf("org.jetbrains.annotations", "org.junit.jupiter.api")
-}
-
-mavenPublication {
-    localRepository(mavenCentralPortal.stagingDirectory)
-    description("A library that provides the simple type-safe codec system.")
-    apacheLicense()
-    developer("Siroshun09")
-    github("Siroshun09/Codec4J")
-}
+centralPortal { modules(":codec4j-api", ":codec4j-io-base64", ":codec4j-io-gson", ":codec4j-io-gzip", ":codec4j-io-memory", ":codec4j-io-yaml") }
