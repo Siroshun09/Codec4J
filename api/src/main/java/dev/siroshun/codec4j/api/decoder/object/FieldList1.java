@@ -55,4 +55,3 @@ record FieldList1<T, F1>(FieldDecoder<F1> codec,
         }
     }
 }
-
